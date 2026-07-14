@@ -3,6 +3,8 @@
 
 import random
 
+QUIT_COMMANDS = {"q", "quit", "exit"}
+
 
 def play():
     secret = random.randint(1, 100)
@@ -10,17 +12,24 @@ def play():
 
     print("Welcome to the Guessing Game!")
     print("I'm thinking of a number between 1 and 100.")
-    print("Can you guess it?\n")
+    print("Type q, quit, or exit to leave the game.\n")
 
     while True:
         try:
-            guess = int(input("Enter your guess: "))
-        except ValueError:
-            print("Please enter a valid whole number.")
-            continue
+            raw = input("Enter your guess: ").strip().lower()
         except EOFError:
             print("\nGoodbye!")
             return False
+
+        if raw in QUIT_COMMANDS:
+            print("Exiting the game. Goodbye!")
+            return False
+
+        try:
+            guess = int(raw)
+        except ValueError:
+            print("Please enter a valid whole number (or q to quit).")
+            continue
 
         attempts += 1
 
@@ -42,7 +51,7 @@ def main():
         except EOFError:
             print("\nThanks for playing!")
             break
-        if again not in ("y", "yes"):
+        if again in QUIT_COMMANDS or again not in ("y", "yes"):
             print("Thanks for playing!")
             break
         print()
