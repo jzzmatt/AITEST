@@ -191,7 +191,7 @@ export default function TodoApp() {
           {visible.map((todo) => (
             <li
               key={todo.id}
-              className="group flex items-center gap-3 px-4 py-3.5 transition hover:bg-white/40"
+              className="flex items-center gap-3 px-4 py-3.5 transition hover:bg-white/40"
             >
               <button
                 type="button"
@@ -239,7 +239,7 @@ export default function TodoApp() {
                 type="button"
                 onClick={() => deleteTodo(todo.id)}
                 aria-label={`Delete "${todo.text}"`}
-                className="rounded-lg px-2.5 py-1.5 text-sm text-muted opacity-0 transition group-hover:opacity-100 hover:bg-danger-soft hover:text-danger focus-visible:opacity-100"
+                className="rounded-lg px-2.5 py-1.5 text-sm text-muted transition hover:bg-danger-soft hover:text-danger"
               >
                 Delete
               </button>
